@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ko" class="theme-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI는 콘텐츠 사고 파트너다 — 5조 크루 이야기</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- PNG Export -->
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+
+  <style>
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root,
+    html.theme-dark {
+      --bg: #0A0A0A;
+      --surface: #141414;
+      --surface-2: #1e1e1e;
+      --text: #EDEDED;
+      --text-2: #9a9a9a;
+      --text-3: #666666;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --accent-warm: #f59e0b;
+      --border: rgba(255,255,255,0.08);
+      --positive: #10b981;
+      --negative: #f43f5e;
+      --warning: #f59e0b;
+      --quote-bg: rgba(59,130,246,0.07);
+      --quote-border: rgba(59,130,246,0.4);
+      --before-bg: rgba(244,63,94,0.07);
+      --before-border: rgba(244,63,94,0.3);
+      --after-bg: rgba(16,185,129,0.07);
+      --after-border: rgba(16,185,129,0.3);
+    }
+
+    html.theme-light {
+      --bg: #FAFAF9;
+      --surface: #FFFFFF;
+      --surface-2: #f4f4f5;
+      --text: #1a1a1a;
+      --text-2: #555555;
+      --text-3: #888888;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --accent-warm: #d97706;
+      --border: rgba(0,0,0,0.08);
+      --positive: #059669;
+      --negative: #e11d48;
+      --warning: #d97706;
+      --quote-bg: rgba(37,99,235,0.06);
+      --quote-border: rgba(37,99,235,0.35);
+      --before-bg: rgba(225,29,72,0.06);
+      --before-border: rgba(225,29,72,0.3);
+      --after-bg: rgba(5,150,105,0.06);
+      --after-border: rgba(5,150,105,0.3);
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      background: var(--bg);
+      color: var(--text);
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================== LAYOUT ===================== */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main {
+      padding-bottom: 120px;
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+      margin: 32px auto 0;
+    }
+
+    /* ===================== SECTIONS ===================== */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      /* 테두리 pill */
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      border-radius: 999px;
+      padding: 5px 13px 5px 10px;
+    }
+
+    .section-label .icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    /* ===================== KEYWORD BADGES ===================== */
+    .kw-badge {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 1px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.01em;
+      vertical-align: middle;
+    }
+
+    /* 명령 — 파랑 */
+    .kw-cmd {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+      animation: kw-glow-blue 3s ease-in-out infinite;
+    }
+
+    /* 맥락 — 보라 */
+    .kw-ctx {
+      color: var(--accent-2);
+      background: color-mix(in srgb, var(--accent-2) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 38%, transparent);
+      animation: kw-glow-purple 3s ease-in-out infinite 0.8s;
+    }
+
+    /* 역할 — 앰버 */
+    .kw-role {
+      color: var(--accent-warm);
+      background: color-mix(in srgb, var(--accent-warm) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-warm) 38%, transparent);
+      animation: kw-glow-amber 2.8s ease-in-out infinite 1.6s;
+    }
+
+    @keyframes kw-glow-blue {
+      0%, 100% { box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent); transform: scale(1); }
+      50%       { box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 50%, transparent); transform: scale(1.05); }
+    }
+
+    @keyframes kw-glow-purple {
+      0%, 100% { box-shadow: 0 0 5px color-mix(in srgb, var(--accent-2) 18%, transparent); transform: scale(1); }
+      50%       { box-shadow: 0 0 16px color-mix(in srgb, var(--accent-2) 50%, transparent); transform: scale(1.05); }
+    }
+
+    @keyframes kw-glow-amber {
+      0%, 100% { box-shadow: 0 0 5px color-mix(in srgb, var(--accent-warm) 18%, transparent); transform: scale(1); }
+      15%       { transform: scale(1.07); box-shadow: 0 0 18px color-mix(in srgb, var(--accent-warm) 55%, transparent); }
+      30%       { transform: scale(1); }
+      45%       { transform: scale(1.04); }
+      60%       { transform: scale(1); }
+    }
+
+    .keyword-dot.warm {
+      background: var(--accent-warm);
+    }
+
+    .section-title {
+      font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    /* ===================== BODY TEXT ===================== */
+    .body-text {
+      color: var(--text-2);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .body-text p {
+      margin-bottom: 16px;
+      color: var(--text-2);
+    }
+
+    .body-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .text-em {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ===================== QUOTE BOX ===================== */
+    .quote-box {
+      background: var(--quote-bg);
+      border-left: 3px solid var(--quote-border);
+      border-radius: 0 10px 10px 0;
+      padding: 18px 20px;
+      margin: 24px 0;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .quote-box.worry {
+      background: color-mix(in srgb, var(--accent-2) 8%, transparent);
+      border-left-color: color-mix(in srgb, var(--accent-2) 50%, transparent);
+    }
+
+    /* ===================== HIGHLIGHT CARD ===================== */
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      margin: 28px 0;
+    }
+
+    .highlight-card.accent-border {
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+    }
+
+    /* ===================== KEYWORD PILLS ===================== */
+    .keyword-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .keyword-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .keyword-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .keyword-dot.purple {
+      background: var(--accent-2);
+    }
+
+    /* ===================== EUREKA ===================== */
+    .eureka-box {
+      text-align: center;
+      padding: 40px 24px;
+      margin: 32px 0;
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px solid color-mix(in srgb, var(--accent-warm) 25%, transparent);
+      background: color-mix(in srgb, var(--accent-warm) 5%, var(--surface));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eureka-box::before {
+      content: '';
+      position: absolute;
+      top: -40px; left: -40px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-warm) 20%, transparent), transparent 70%);
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .eureka-text {
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 900;
+      color: var(--accent-warm);
+      letter-spacing: -0.02em;
+      animation: heartbeat 2.5s ease-in-out infinite;
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.06); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      60% { transform: scale(1); }
+    }
+
+    .eureka-desc {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: var(--text-2);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===================== BEFORE / AFTER ===================== */
+    .before-after-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    @media (max-width: 500px) {
+      .before-after-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ba-card {
+      border-radius: 14px;
+      padding: 22px 20px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .ba-card.before {
+      background: var(--before-bg);
+      border: 1px solid var(--before-border);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--negative) 12%, transparent),
+                  inset 0 0 20px color-mix(in srgb, var(--negative) 5%, transparent);
+      animation: ba-glow-red 4s ease-in-out infinite;
+    }
+
+    .ba-card.after {
+      background: var(--after-bg);
+      border: 1px solid var(--after-border);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--positive) 12%, transparent),
+                  inset 0 0 20px color-mix(in srgb, var(--positive) 5%, transparent);
+      animation: ba-glow-green 4s ease-in-out infinite 0.5s;
+    }
+
+    @keyframes ba-glow-red {
+      0%, 100% { box-shadow: 0 0 12px color-mix(in srgb, var(--negative) 10%, transparent), inset 0 0 16px color-mix(in srgb, var(--negative) 4%, transparent); }
+      50%       { box-shadow: 0 0 28px color-mix(in srgb, var(--negative) 28%, transparent), inset 0 0 24px color-mix(in srgb, var(--negative) 10%, transparent); }
+    }
+
+    @keyframes ba-glow-green {
+      0%, 100% { box-shadow: 0 0 12px color-mix(in srgb, var(--positive) 10%, transparent), inset 0 0 16px color-mix(in srgb, var(--positive) 4%, transparent); }
+      50%       { box-shadow: 0 0 28px color-mix(in srgb, var(--positive) 28%, transparent), inset 0 0 24px color-mix(in srgb, var(--positive) 10%, transparent); }
+    }
+
+    .ba-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ba-card.before .ba-label { color: var(--negative); }
+    .ba-card.after .ba-label { color: var(--positive); }
+
+    .ba-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ba-items li {
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    .ba-card.before .ba-items li {
+      color: color-mix(in srgb, var(--negative) 85%, var(--text));
+    }
+
+    .ba-card.after .ba-items li {
+      color: color-mix(in srgb, var(--positive) 80%, var(--text));
+    }
+
+    .ba-items li:last-child {
+      border-bottom: none;
+    }
+
+    /* ===================== PARTNER MOMENT ===================== */
+    .partner-box {
+      text-align: center;
+      padding: 48px 24px;
+      margin: 32px 0;
+      position: relative;
+    }
+
+    .partner-label-small {
+      font-size: 0.8rem;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    .partner-phrase {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      animation: partner-glow 4s ease-in-out infinite;
+    }
+
+    @keyframes partner-glow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.2); }
+    }
+
+    .partner-desc {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: var(--text-2);
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===================== RESULT LIST ===================== */
+    .result-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .result-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+
+    .result-list li .num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    /* ===================== CHANGE SECTION ===================== */
+    .change-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .change-item:last-child {
+      border-bottom: none;
+    }
+
+    .change-old {
+      font-size: 0.85rem;
+      color: var(--text-3);
+      text-decoration: line-through;
+      margin-bottom: 6px;
+    }
+
+    .change-new {
+      font-size: 1rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ===================== SUMMARY BOX ===================== */
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 25%, transparent);
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin: 28px 0;
+    }
+
+    .summary-box .s-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-box .s-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .summary-box .s-item:first-child {
+      padding-top: 0;
+    }
+
+    .s-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .s-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ===================== FINAL QUESTION ===================== */
+    .final-section {
+      padding: 80px 0 100px;
+      text-align: center;
+    }
+
+    .final-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-2);
+      margin-bottom: 32px;
+    }
+
+    .final-q {
+      font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .final-or {
+      font-size: 0.9rem;
+      color: var(--text-3);
+      margin: 24px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .final-or::before,
+    .final-or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .final-q2 {
+      font-size: clamp(1.05rem, 3vw, 1.25rem);
+      font-weight: 500;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .final-insight {
+      font-size: 0.92rem;
+      color: var(--text-3);
+      line-height: 1.8;
+      max-width: 480px;
+      margin: 0 auto;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .final-insight em {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ===================== UTILITY MENU ===================== */
+    .menu-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+    }
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .menu-toggle:hover {
+      background: var(--surface-2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      top: 48px;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      min-width: 160px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+    .menu-dropdown.open { display: block; }
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.1s;
+    }
+    .menu-btn:hover { background: var(--surface-2); }
+
+    /* ===================== ANIMATIONS ===================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate { animation: fadeInUp 0.6s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    /* Scroll reveal */
+    .reveal { transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal:not(.visible) { opacity: 0; transform: translateY(18px); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===================== ACCESSIBILITY ===================== */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 16px;
+      background: var(--accent);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      z-index: 9999;
+    }
+    .skip-link:focus { top: 16px; }
+
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ===================== PRINT ===================== */
+    @media print {
+      .menu-container { display: none !important; }
+      body { background: white; color: black; }
+    }
+
+    /* ===================== REDUCED MOTION ===================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  <!-- Utility Menu -->
+  <div class="menu-container">
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="옵션 메뉴">⋯</button>
+    <div class="menu-dropdown" id="menuDropdown">
+      <button class="menu-btn" onclick="cycleTheme()">
+        <span>◐</span> 테마 전환
+      </button>
+      <button class="menu-btn" onclick="downloadPNG()">
+        <span>⤓</span> PNG 저장
+      </button>
+      <button class="menu-btn" onclick="window.print()">
+        <span>⎙</span> 인쇄 / PDF
+      </button>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ======= HERO ======= -->
+    <div class="container">
+      <div class="hero">
+        <div class="hero-badge animate">
+          <span>✦</span> 세인투 5조 | 1주차 과제
+        </div>
+        <h1 class="animate delay-1">
+          AI를 결과 생성기가 아닌<br>
+          <span style="color: var(--accent);">콘텐츠 사고 파트너</span>로<br>
+          경험한 이야기
+        </h1>
+        <p class="hero-sub animate delay-2">
+          논문을 잘 모르던 내가, 질문 하나로 시작해서<br>
+          AI와 충분히 대화하며 만들어낸 변화의 기록
+        </p>
+        <div class="hero-divider animate delay-3"></div>
+      </div>
+    </div>
+
+    <!-- ======= SECTION 1: 시작 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">🌱</span> 시작
+          </div>
+          <h2 class="section-title">시작은 아주 단순한 질문이었다</h2>
+          <div class="body-text">
+            <p>어제 회사에서 업무지시를 받았다.<br>
+            <span class="text-em">임상연구계획과 관련된 유사 논문을 리서치해야 하는 일</span>이었다.</p>
+            <p>평소 같으면 "논문"이라는 단어만 들어도 어렵고 멀게 느껴졌을 것이다.</p>
+            <p>그런데 이번에는 달랐다.</p>
+          </div>
+        </div>
+
+        <div class="quote-box reveal" style="margin-top: 28px;">
+          AI를 활용해 논문을 찾고, 비교하고,<br>
+          업무에 필요한 방향을 정리하는 경험을 하게 되었다.<br>
+          그 경험이 계속 머릿속에 남아 있었다.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 2: 오늘 아침 질문 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">💭</span> 생각
+          </div>
+          <h2 class="section-title">그 경험이 오늘 아침 질문으로 이어졌다</h2>
+          <div class="body-text">
+            <p>오늘 오전, 문득 이런 생각이 들었다.</p>
+          </div>
+        </div>
+
+        <div class="quote-box reveal">
+          AI와의 대화가<br>
+          나의 사고력 향상에 도움이 될까?
+        </div>
+
+        <div class="body-text reveal">
+          <p>하지만 동시에 이런 걱정도 있었다.</p>
+        </div>
+
+        <div class="quote-box worry reveal">
+          점점 더 AI에게 의존하게 되는 건 아닐까?
+        </div>
+
+        <div class="body-text reveal">
+          <p>나는 기술개발자가 아니다. 논문을 잘 아는 사람도 아니다.</p>
+          <p>그런데 이상하게 이번에는 그냥 지나치지 않고,<br>
+          <span class="text-em">관련 연구를 직접 찾아보고 싶어졌다.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 3: 소름 돋는 지점 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">⚡</span> 발견
+          </div>
+          <h2 class="section-title">그런데 찾아보니, 소름 돋는 지점이 있었다</h2>
+          <div class="body-text">
+            <p>논문 속 핵심 내용들이 우리가 세인투 1강, 2강에서 스터디했던 내용,<br>
+            그리고 핵심강의에서 반복해서 강조했던 부분들과 <span class="text-em">너무도 닮아 있었기 때문이다.</span></p>
+          </div>
+        </div>
+
+        <div class="highlight-card accent-border reveal">
+          <p style="font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px;">논문 속 핵심 키워드</p>
+          <div class="keyword-list">
+            <div class="keyword-item">
+              <span class="keyword-dot"></span>
+              <span><span class="kw-badge kw-cmd">명령</span> — 무엇을 원하는지 명확히</span>
+            </div>
+            <div class="keyword-item">
+              <span class="keyword-dot purple"></span>
+              <span><span class="kw-badge kw-ctx">맥락</span> — 왜 필요한지, 누가 보는지, 어떤 방향인지</span>
+            </div>
+            <div class="keyword-item">
+              <span class="keyword-dot warm"></span>
+              <span><span class="kw-badge kw-role">역할</span> — 글쓰기엔 켜고, 계산엔 꺼라(ON/OFF)</span>
+            </div>
+          </div>
+          <p style="margin-top: 16px; font-size: 0.88rem; color: var(--text-2);">
+            충분히 설명하는 과정 자체가 결과물의 질과 사고 흐름에 영향을 준다는 내용이었다.
+          </p>
+        </div>
+
+        <div class="eureka-box reveal">
+          <div class="eureka-text">"유레카…!!!"</div>
+          <p class="eureka-desc">
+            우리가 지금 세인투에서 배우고 있는 과정이<br>
+            논문 속에서 그대로 설명되고 있었다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 4: BEFORE / AFTER ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">🔄</span> 변화
+          </div>
+          <h2 class="section-title">예전의 나 vs 이번의 나</h2>
+          <div class="body-text">
+            <p>이번 업무는 <span class="text-em">조선일보 기사 초안 작성</span>이었다.<br>
+            실제 의료기관 관계자들, 협력업체와 투자 관계자까지 연결될 수 있는 내용이었다.</p>
+          </div>
+        </div>
+
+        <div class="before-after-grid reveal">
+          <div class="ba-card before">
+            <div class="ba-label">BEFORE — 예전의 나</div>
+            <ul class="ba-items">
+              <li>기사 써줘</li>
+              <li>정리해줘</li>
+              <li>요약해줘</li>
+              <li>찾아줘</li>
+            </ul>
+          </div>
+          <div class="ba-card after">
+            <div class="ba-label">AFTER — 이번의 나</div>
+            <ul class="ba-items">
+              <li>왜 이 기사가 필요한지</li>
+              <li>누가 읽게 될지</li>
+              <li>어떤 결과를 기대하는지</li>
+              <li>어떤 표현은 피해야 하는지</li>
+              <li>어떤 톤으로 가야 하는지</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="body-text reveal">
+          <p>결과만 요구하는 것이 아니라,<br>
+          <span class="text-em">질문 한 줄이 아니라 맥락을 함께 전달했다.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 5: AI가 질문했다 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">🤔</span> 놀라움
+          </div>
+          <h2 class="section-title">그런데 더 놀라웠던 건 따로 있었다</h2>
+          <div class="body-text">
+            <p>AI가 바로 작성하지 않았다.</p>
+            <p><span class="text-em">오히려 계속 질문했다.</span></p>
+          </div>
+        </div>
+
+        <div class="highlight-card reveal">
+          <p style="font-size: 0.78rem; font-weight: 700; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px;">AI가 나에게 되물은 것들</p>
+          <div class="keyword-list">
+            <div class="keyword-item">
+              <span class="keyword-dot purple"></span>
+              <span>왜 그렇게 생각하는지</span>
+            </div>
+            <div class="keyword-item">
+              <span class="keyword-dot purple"></span>
+              <span>핵심 타겟은 누구인지</span>
+            </div>
+            <div class="keyword-item">
+              <span class="keyword-dot purple"></span>
+              <span>어떤 결과를 기대하는지</span>
+            </div>
+            <div class="keyword-item">
+              <span class="keyword-dot purple"></span>
+              <span>왜 숫자를 빼려는지</span>
+            </div>
+            <div class="keyword-item">
+              <span class="keyword-dot purple"></span>
+              <span>왜 A안과 B안이 필요한지</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-box reveal" style="border-left-color: color-mix(in srgb, var(--accent-2) 50%, transparent); background: color-mix(in srgb, var(--accent-2) 7%, transparent);">
+          그 질문들에 답하다 보니,<br>
+          신기하게도 <strong style="color: var(--text);">내 생각이 더 정리되기 시작했다.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 6: 사고 파트너 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">✨</span> 깨달음
+          </div>
+          <h2 class="section-title">그때 처음 느꼈다</h2>
+          <div class="body-text">
+            <p>이건 단순 생성기가 아니었다.</p>
+          </div>
+        </div>
+
+        <div class="partner-box reveal">
+          <p class="partner-label-small">그 순간 처음으로 실감했다</p>
+          <div class="partner-phrase">"콘텐츠 사고 파트너"</div>
+          <p class="partner-desc">
+            답을 대신 만들어주는 존재가 아니라,<br>
+            내 안에 있는 생각을 계속 끌어내 주는 느낌이었다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 7: 결과물 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">📄</span> 결과
+          </div>
+          <h2 class="section-title">결과를 만든 건 출력이 아니라 대화였다</h2>
+          <div class="body-text">
+            <p>충분히 정보를 주고, 생각을 나누고, 방향을 설명하고—</p>
+            <p><span class="text-em">이제는 더 이상 오고 갈 이야기가 없다고 느껴졌을 때</span><br>
+            비로소 출력을 요청했다.</p>
+          </div>
+        </div>
+
+        <ul class="result-list reveal">
+          <li>
+            <span class="num">01</span>
+            방향성 보고 문서
+          </li>
+          <li>
+            <span class="num">02</span>
+            A안 — 첫 번째 기사 방향
+          </li>
+          <li>
+            <span class="num">03</span>
+            B안 — 두 번째 기사 방향
+          </li>
+        </ul>
+
+        <div class="body-text reveal">
+          <p>단순 기사 초안이 아니라, <span class="text-em">구조와 전략까지 담긴 결과물</span>이 나왔다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 8: 나에게 생긴 변화 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">🌀</span> 변화
+          </div>
+          <h2 class="section-title">그리고 나에게 생긴 변화</h2>
+          <div class="body-text">
+            <p>놀라웠던 건 결과물만이 아니었다.</p>
+            <p>논문에 대한 저항감이 조금씩 사라지고 있었다.</p>
+          </div>
+        </div>
+
+        <div class="highlight-card reveal">
+          <div class="change-item">
+            <div class="change-old">논문은 전문가들만 보는 것이다</div>
+            <div class="change-new" style="color: var(--positive);">→ 일상 속 궁금증도 논문으로 찾아보고 싶어졌다</div>
+          </div>
+          <div class="change-item">
+            <div class="change-old">AI에게 결과만 요청하면 된다</div>
+            <div class="change-new" style="color: var(--positive);">→ 맥락과 이유를 함께 설명하기 시작했다</div>
+          </div>
+          <div class="change-item">
+            <div class="change-old">AI는 도구다</div>
+            <div class="change-new" style="color: var(--accent);">→ AI는 내 생각을 끌어내는 파트너가 될 수 있다</div>
+          </div>
+        </div>
+
+        <div class="body-text reveal">
+          <p>이건 나에게 꽤 고무적인 변화였다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 9: 나누고 싶었다 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">💌</span> 나눔
+          </div>
+          <h2 class="section-title">그래서 이 글을 꼭 나누고 싶었다</h2>
+          <div class="body-text">
+            <p>내가 잘해서가 아니다. 오히려 반대다.</p>
+            <p><span class="text-em">논문을 잘 모르던 내가, 질문 하나로 시작해서—</span></p>
+          </div>
+        </div>
+
+        <div class="summary-box reveal">
+          <div class="s-item">
+            <span class="s-icon">📚</span>
+            <span class="s-text">논문을 찾고</span>
+          </div>
+          <div class="s-item">
+            <span class="s-icon">🎯</span>
+            <span class="s-text">실제 업무에 적용하고</span>
+          </div>
+          <div class="s-item">
+            <span class="s-icon">💬</span>
+            <span class="s-text">AI와 충분히 대화하고</span>
+          </div>
+          <div class="s-item">
+            <span class="s-icon">✍️</span>
+            <span class="s-text">결과물을 만들고</span>
+          </div>
+          <div class="s-item">
+            <span class="s-icon">🔁</span>
+            <span class="s-text">그 과정을 다시 콘텐츠로 정리하게 되었기 때문이다</span>
+          </div>
+        </div>
+
+        <div class="quote-box reveal">
+          무엇보다 놀라웠던 건, 우리가 세인투에서 배우는 과정이<br>
+          논문 속 내용과 실제 업무 경험 안에서<br>
+          <strong style="color: var(--text);">그대로 연결되고 있었다는 점이었다.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SECTION 10: 내가 느낀 것 ======= -->
+    <section>
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">
+            <span class="icon">💡</span> 핵심
+          </div>
+          <h2 class="section-title">내가 이번 경험에서 느낀 것</h2>
+        </div>
+
+        <div class="highlight-card accent-border reveal">
+          <p style="font-size: 1rem; color: var(--text); line-height: 1.85;">
+            AI를 잘 쓰는 건<br>
+            <span style="color: var(--text-3); text-decoration: line-through;">멋진 프롬프트 한 줄을 쓰는 것</span>이 아니었다.
+          </p>
+          <p style="margin-top: 16px; font-size: 1rem; color: var(--text); line-height: 1.85;">
+            내가 <span style="color: var(--accent); font-weight: 600;">왜 이 결과를 원하는지</span>,<br>
+            <span style="color: var(--accent); font-weight: 600;">누가 읽게 될지</span>,<br>
+            <span style="color: var(--accent-2); font-weight: 600;">어떤 방향으로 가고 싶은지</span>,<br>
+            <span style="color: var(--accent-2); font-weight: 600;">어떤 맥락이 필요한지</span>를<br>
+            충분히 설명하는 과정에 가까웠다.
+          </p>
+        </div>
+
+        <div class="quote-box reveal" style="margin-top: 0;">
+          AI는 답을 대신 써주는 도구가 아니라<br>
+          <strong style="color: var(--text);">내 생각을 끌어내는 파트너</strong>가 될 수도 있었다.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= FINAL QUESTION ======= -->
+    <section class="final-section">
+      <div class="container">
+        <div class="reveal">
+          <div class="final-badge">✦ 마지막 질문</div>
+
+          <p class="final-q">
+            여러분은 AI에게<br>
+            결과만 요청하고 계신가요?
+          </p>
+
+          <div class="final-or">아니면</div>
+
+          <p class="final-q2">
+            왜 이 결과가 필요한지,<br>
+            누가 읽게 될지,<br>
+            어떤 방향으로 가고 싶은지까지<br>
+            함께 설명하고 계신가요?
+          </p>
+
+          <p class="final-insight">
+            어쩌면 AI 활용의 차이는<br>
+            질문 기술이 아니라<br>
+            <em>내 생각을 얼마나 꺼내놓을 수 있는지</em>에서<br>
+            시작되는지도 모르겠습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ===================== THEME =====================
+    var themes = ['light', 'dark'];
+    var currentTheme = 0;
+
+    function cycleTheme() {
+      currentTheme = (currentTheme + 1) % themes.length;
+      var theme = themes[currentTheme];
+      document.documentElement.className = 'theme-' + theme;
+      try { localStorage.setItem('theme', theme); } catch(e) {}
+    }
+
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved && themes.indexOf(saved) !== -1) {
+        currentTheme = themes.indexOf(saved);
+        document.documentElement.className = 'theme-' + saved;
+      }
+    } catch(e) {}
+
+    // ===================== MENU =====================
+    function toggleMenu() {
+      var dropdown = document.getElementById('menuDropdown');
+      dropdown.classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+      var container = document.querySelector('.menu-container');
+      if (container && !container.contains(e.target)) {
+        document.getElementById('menuDropdown').classList.remove('open');
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('menuDropdown').classList.remove('open');
+      }
+    });
+
+    // ===================== PNG DOWNLOAD =====================
+    function downloadPNG() {
+      var menu = document.querySelector('.menu-container');
+      menu.style.display = 'none';
+      htmlToImage.toPng(document.body, { pixelRatio: 2 })
+        .then(function(dataUrl) {
+          var link = document.createElement('a');
+          link.download = 'ai-content-partner-essay.png';
+          link.href = dataUrl;
+          link.click();
+        })
+        .finally(function() {
+          menu.style.display = '';
+        });
+    }
+
+    // ===================== SCROLL REVEAL =====================
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
